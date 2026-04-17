@@ -1,0 +1,29 @@
+app = "my-chat-app"  # aapka app name
+
+[build]
+
+[[services]]
+  internal_port = 3000  # important: 3000 par server hai
+  protocol = "tcp"
+
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [[services.tcp_checks]]
+    interval = 10000
+    timeout = 2000
+
+[[vm]]
+  memory = "256mb"  # free tier mein kaafi hai
+  cpu_kind = "shared"
+  cpus = 1
