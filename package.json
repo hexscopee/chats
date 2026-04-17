@@ -1,0 +1,13 @@
+{
+  "name": "two-person-chat",
+  "version": "1.0.0",
+  "description": "Private two-person chat app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.5.4"
+  }
+}
